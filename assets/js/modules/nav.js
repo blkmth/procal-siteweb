@@ -1,5 +1,5 @@
 /**
- * Barre de navigation : masquage au défilement, méga-menu Services,
+ * Barre de navigation : état au défilement, méga-menu Services,
  * panneau mobile, lien actif selon la page / la section visible.
  */
 export function initNav() {
@@ -13,15 +13,8 @@ export function initNav() {
 }
 
 function initScrollState(nav) {
-  let lastY = window.scrollY;
-
   function update() {
-    const y = window.scrollY;
-    nav.classList.toggle('is-scrolled', y > 20);
-    const goingDown = y > lastY && y > 160;
-    const busy = nav.classList.contains('is-open') || nav.querySelector('.site-nav__item--mega.is-open');
-    nav.classList.toggle('is-hidden', goingDown && !busy);
-    lastY = y;
+    nav.classList.toggle('is-scrolled', window.scrollY > 20);
   }
 
   window.addEventListener('scroll', update, { passive: true });
